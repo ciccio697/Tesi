@@ -1,5 +1,34 @@
+# ============================================================
+# STRUTTURE E PARAMETRI DI CONFIGURAZIONE
+# ============================================================
+#
+# cols: Definisce i campi che compongono il dataset.
+#
+# data_types: Definisce i tipi di dato associati alle colonne.
+#
+# profili: Definisce le tipologie di clienti e i relativi comportamenti
+#          commerciali, con probabilità e intervalli di attività.
+#
+# settori: Elenca i possibili settori economici delle aziende clienti.
+#
+# dimensioni: Identifica le dimensioni delle aziende (Piccola, Media, Grande).
+#
+# dimensioni_fattore: Definisce i coefficienti economici applicati in base
+#                     alla dimensione aziendale.
+#
+# zone: Elenca le aree geografiche di provenienza dei clienti.
+
+# categorie: Definisce le tipologie di servizi informatici offerti
+#            dalla società di consulenza.
+#
+# prezzi: Associa a ogni categoria di servizio un prezzo medio
+#         ipotetico per richiesta.
+#
+# ============================================================
 import pandas as pd
 import numpy as np
+from pathlib import Path
+
 cols = [
     "id_cliente",
     "settore",
@@ -24,8 +53,7 @@ data_types = {
     "cat_pref": "string"
 }
 
-    # Prezzi medi
-    prezzi = {
+prezzi = {
         "Consulenza": 1200,
         "Cloud": 1500,
         "Cybersecurity": 1800,
@@ -42,19 +70,19 @@ settori = [
     "Logistica"
 ]
 
-DIMENSIONI = [
+dimensioni = [
     "Piccola",
     "Media",
     "Grande"
 ]
 
-ZONE = [
+zone = [
     "Nord",
     "Centro",
     "Sud"
 ]
 
-CATEGORIE = [
+categorie = [
     "Consulenza",
     "Cloud",
     "Cybersecurity",
@@ -63,7 +91,7 @@ CATEGORIE = [
 ]
 
 
-    profili = {
+profili = {
         "strategico": {
             "prob": 0.15,
             "richieste": (15, 40),
@@ -97,6 +125,7 @@ dimensioni_fattore = {
         "Grande": 1.5
     }
 
+
 def create_dataset(file, nrec):
 
     rng = np.random.default_rng(97)
@@ -115,10 +144,10 @@ def create_dataset(file, nrec):
         profilo = profili[profilo_nome]
 
         # Caratteristiche aziendali
-        settore = rng.choice(SETTORI)
-        dimensione = rng.choice(DIMENSIONI)
-        zona = rng.choice(ZONE)
-        categoria = rng.choice(CATEGORIE)
+        settore = rng.choice(settori)
+        dimensione = rng.choice(dimensioni)
+        zona = rng.choice(zone)
+        categoria = rng.choice(categorie)
 
         # Data iscrizione: ultimi 3 anni
         giorni_iscrizione = int(rng.integers(30, 1096))
